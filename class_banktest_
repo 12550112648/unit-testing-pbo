@@ -1,0 +1,31 @@
+import unittest
+from Bank import BankAccount
+
+class TestBankAccount(unittest.TestCase):
+    def test_deposit_succes(self):
+        acc = BankAccount("Hafis", 1000)
+        acc.deposit(500)
+        self.assertEqual(acc.get_balance(), 1500)
+    
+    def test_deposit_error(self):
+        acc = BankAccount("Hafis", 1000)
+        with self.assertRaises(ValueError):
+            acc.deposit(-20)
+
+    def test_withdraw_succes(self):
+        acc = BankAccount("Hafis", 1000)
+        acc.withdraw(200)
+        self.assertEqual(acc.get_balance(),800)
+
+    def test_withdraw_error(self):
+        acc = BankAccount("Hafis", 1000)
+        with self.assertRaises(ValueError):
+            acc.withdraw(2000)
+
+    def test_get_balance(self):
+        acc = BankAccount("Hafis", 1000)
+        self.assertEqual(acc.get_balance(),1000)
+    
+
+if __name__=="__main__":
+    unittest.main()
